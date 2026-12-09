@@ -193,7 +193,8 @@ private fun SummaryCard(total: Macros, s: Settings) {
 
 @Composable
 fun CalorieRing(kcal: Double, target: Double, kj: Boolean) {
-    val track = MaterialTheme.colorScheme.surfaceVariant
+    // A tint of the ring colour, so the track shows on any card background.
+    val track = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
     val over = kcal > target
     val arc = if (over) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
     val frac = if (target <= 0) 0f else (kcal / target).toFloat().coerceIn(0f, 1f)

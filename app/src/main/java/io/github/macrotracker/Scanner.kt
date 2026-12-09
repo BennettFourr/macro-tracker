@@ -43,6 +43,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size as GSize
@@ -92,7 +94,7 @@ fun ScanScreen(nav: Nav, date: String, meal: Int) {
     }) { pad ->
         Column(Modifier.padding(screenPadding(pad))) {
             if (granted) {
-                Box(Modifier.fillMaxWidth().height(320.dp)) {
+                Box(Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(16.dp))) {
                     CameraScanner(torch) { code -> onBarcode(nav, code, date, meal) }
                     Canvas(Modifier.fillMaxSize()) {
                         val w = size.width * 0.8f; val h = size.height * 0.45f
@@ -127,7 +129,11 @@ fun ScanScreen(nav: Nav, date: String, meal: Int) {
 private fun CameraScanner(torch: Boolean, onResult: (String) -> Unit) {
     val ctx = LocalContext.current
     val owner = LocalLifecycleOwner.current
-    val previewView = remember { PreviewView(ctx).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
+    val previewView = remember { PreviewView(ctx).apply {
+            scaleType = PreviewView.ScaleType.FILL_CENTER
+            // TextureView, so the preview is clipped to its frame instead of drawing over the screen.
+            implementationMode = PreviewView.ImplementationMode.COMPATIBLE
+        } }
     var camera by remember { mutableStateOf<Camera?>(null) }
     val done = remember { AtomicBoolean(false) }
     val executor = remember { Executors.newSingleThreadExecutor() }
