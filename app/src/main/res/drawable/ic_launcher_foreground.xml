@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Plate with a pie-chart split into three macros -->
+    <path android:fillColor="#F2D3B8" android:pathData="M54,32a22,22 0,1 1,-0.01 0zM54,36a18,18 0,1 0,0.01 0z" />
+    <path android:fillColor="#F2D3B8" android:pathData="M54,54L54,40A14,14 0,0 1,66.12 61z" />
+    <path android:fillColor="#F2D3B8" android:fillAlpha="0.7" android:pathData="M54,54L66.12,61A14,14 0,0 1,41.88 61z" />
+    <path android:fillColor="#F2D3B8" android:fillAlpha="0.45" android:pathData="M54,54L41.88,61A14,14 0,0 1,54 40z" />
+</vector>
